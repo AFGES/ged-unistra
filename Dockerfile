@@ -1,4 +1,4 @@
-FROM docker.io/openresty/openresty:alpine-fat@sha256:73176295d21def3dcf884fc97d98191a07e61d615d4a3f3117549b9eea151653 AS builder
+FROM docker.io/openresty/openresty:alpine-fat@sha256:383d1743647aad99cc6ee6a0c9d9afac878f4d19a2435faf66b7e63ea596530f AS builder
 # Fetched from GitHub tags: OPM lags behind upstream releases
 # renovate: datasource=github-tags depName=ledgetech/lua-resty-http
 ARG LUA_RESTY_HTTP_VERSION=0.18.0
@@ -18,7 +18,7 @@ RUN luacheck lua/ tests/ \
     && resty --shdict 'cas_auth_state 1m' -I lua tests/limiter_test.lua \
     && resty -I lua tests/root_dates_test.lua
 
-FROM docker.io/openresty/openresty:alpine@sha256:67f5110f14e1f51038f0adc19505a01b6868588692d22e291ccb3dd1dfcbeb04
+FROM docker.io/openresty/openresty:alpine@sha256:8994aa2aaab5f52fe4de69264af620b4b5da47dfd418e862bbcd931e11a60e83
 
 LABEL maintainer="Charles LESECQ <charles.lesecq@afges.org>"
 LABEL description="GED Unistra with CAS authentication and OpenResty as reverse proxy"
